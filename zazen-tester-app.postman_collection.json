@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "zazen-tester-app-collection",
+    "name": "Zazen Tester App API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tester_name\": \"John Doe\",\n  \"date\": \"2025-07-27T10:00:00\",\n  \"engine_type\": \"Electric\",\n  \"engine_model\": \"Model X\",\n  \"notes\": \"Test trip\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/create-trip", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "create-trip"] }
+      }
+    },
+    {
+      "name": "Post ESP Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip_id\": \"<TRIP_ID>\",\n  \"timestamp\": \"2025-07-27T10:05:00\",\n  \"voltage\": 48.5,\n  \"current\": 12.3,\n  \"energy\": 100.0,\n  \"speed\": 15.2,\n  \"rpm\": 3200,\n  \"throttle\": 80,\n  \"lat\": 37.7749,\n  \"lon\": -122.4194,\n  \"motor_temp\": 45.0\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/esp-data", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "esp-data"] }
+      }
+    },
+    {
+      "name": "Post Test Meta",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip_id\": \"<TRIP_ID>\",\n  \"boats_count\": 2,\n  \"weight_total\": 500.0,\n  \"distribution\": \"Even\",\n  \"equipment_info\": \"Standard gear\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/test-meta", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "test-meta"] }
+      }
+    },
+    {
+      "name": "Post Environment Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip_id\": \"<TRIP_ID>\",\n  \"wind_speed\": 10.5,\n  \"wind_direction\": 180,\n  \"wave_height\": 0.5,\n  \"water_temp\": 22.0,\n  \"air_temp\": 25.0,\n  \"barometric_press\": 1012,\n  \"current_strength\": 1.2,\n  \"current_direction\": 90\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/environment", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "environment"] }
+      }
+    },
+    {
+      "name": "Post GPS Log",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip_id\": \"<TRIP_ID>\",\n  \"timestamp\": \"2025-07-27T10:10:00\",\n  \"lat\": 37.7749,\n  \"lon\": -122.4194,\n  \"speed\": 15.2\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/gps-log", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "gps-log"] }
+      }
+    },
+    {
+      "name": "Post Performance Metrics",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trip_id\": \"<TRIP_ID>\",\n  \"avg_speed\": 14.5,\n  \"max_speed\": 18.0,\n  \"total_energy_used\": 120.0,\n  \"range_estimated\": 30.0,\n  \"power_efficiency\": 4.0,\n  \"cost_per_km\": 0.5,\n  \"trip_duration\": \"01:30:00\",\n  \"distance_traveled\": 25.0\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/performance", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "performance"] }
+      }
+    },
+    {
+      "name": "Get Trips",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/trips", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "trips"] }
+      }
+    },
+    {
+      "name": "Get Latest Merged",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:5000/api/latest-merged?trip_id=<TRIP_ID>", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "latest-merged"], "query": [{"key": "trip_id", "value": "<TRIP_ID>"}] }
+      }
+    }
+  ]
+}
