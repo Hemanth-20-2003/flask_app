@@ -19,6 +19,7 @@ def create_app():
     from app.routes.gps import gps_bp
     from app.routes.environment import env_bp
     from app.routes.performance import performance_bp
+    from app.routes.diagnostics import diagnostics_bp
     from app.routes.main import main_bp
 
     app.register_blueprint(esp_bp)
@@ -26,6 +27,7 @@ def create_app():
     app.register_blueprint(gps_bp)
     app.register_blueprint(env_bp)
     app.register_blueprint(performance_bp)
+    app.register_blueprint(diagnostics_bp)
     app.register_blueprint(main_bp)
 
     return app

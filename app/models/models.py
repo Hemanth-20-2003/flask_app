@@ -101,3 +101,15 @@ class TripGPSLog(db.Model):
     lat = db.Column(db.Float)
     lon = db.Column(db.Float)
     speed = db.Column(db.Float)
+
+
+class Diagnostics(db.Model):
+    __tablename__ = "diagnostics"
+    id = db.Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    timestamp = db.Column(db.DateTime)
+    current = db.Column(db.Float)
+    voltage = db.Column(db.Float)
+    power = db.Column(db.Float)
+    energy = db.Column(db.Float)
+    motorTemp = db.Column(db.Float)
+    ambientTemp = db.Column(db.Float)
